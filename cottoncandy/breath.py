@@ -1,5 +1,6 @@
 # breath.py : 입김 감지
 # Uno가 USB로 0.2초마다 "경과초 습도 온도" 한 줄을 보내고, 여기서 읽어서 입김인지 판단함
+# 센서 -> Uno(I2C) -> Pi(USB)
 import glob
 import time
 import serial
@@ -31,7 +32,7 @@ def blown():
     if port is None:
         return False
 
-    # 와 있는 글자를 읽어서 줄 단위로 자름
+    # 지금까지 도착한 글자만 읽어서 줄 단위로 자름
     buf += port.read(port.in_waiting)
     lines = buf.split(b"\n")
     buf = lines.pop()        # 마지막은 덜 온 줄이라 다시 모아 둠
